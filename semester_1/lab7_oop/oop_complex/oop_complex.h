@@ -1,9 +1,6 @@
 #pragma once
 
-#include <cmath>
 #include <iosfwd>
-#include <iostream>
-#include <stdexcept>
 
 class Complex {
     double re = 0;
@@ -11,10 +8,10 @@ class Complex {
 
 public:
     Complex();
-    Complex(const double& re, const double& im = 0.0);
+    Complex(double re, double im = 0.0);
     Complex(const Complex& other);
 
-    Complex& operator=(const Complex& other);
+    Complex& operator=(Complex other) &;
 
     bool operator==(const Complex& other) const;
     bool operator!=(const Complex& other) const;
@@ -27,29 +24,30 @@ public:
     Complex operator*(const Complex& other) const;
     Complex operator/(const Complex& other) const;
 
-    Complex operator+(const double& scalar) const;
-    Complex operator-(const double& scalar) const;
-    Complex operator*(const double& scalar) const;
-    Complex operator/(const double& scalar) const;
+    Complex operator+(double scalar) const;
+    Complex operator-(double scalar) const;
+    Complex operator*(double scalar) const;
+    Complex operator/(double scalar) const;
 
-    friend Complex operator+(const double& scalar, const Complex& value);
-    friend Complex operator-(const double& scalar, const Complex& value);
-    friend Complex operator*(const double& scalar, const Complex& value);
-    friend Complex operator/(const double& scalar, const Complex& value);
+    friend Complex operator+(double scalar, const Complex& value);
+    friend Complex operator-(double scalar, const Complex& value);
+    friend Complex operator*(double scalar, const Complex& value);
+    friend Complex operator/(double scalar, const Complex& value);
 
-    Complex& operator+=(const Complex& other);
-    Complex& operator-=(const Complex& other);
-    Complex& operator*=(const Complex& other);
-    Complex& operator/=(const Complex& other);
+    Complex& operator+=(const Complex& other) &;
+    Complex& operator-=(const Complex& other) &;
+    Complex& operator*=(const Complex& other) &;
+    Complex& operator/=(const Complex& other) &;
 
-    Complex& operator+=(const double& scalar);
-    Complex& operator-=(const double& scalar);
-    Complex& operator*=(const double& scalar);
-    Complex& operator/=(const double& scalar);
+    Complex& operator+=(double scalar) &;
+    Complex& operator-=(double scalar) &;
+    Complex& operator*=(double scalar) &;
+    Complex& operator/=(double scalar) &;
 
     friend std::istream& operator>>(std::istream& in, Complex& value);
     friend std::ostream& operator<<(std::ostream& out, const Complex& value);
 
+    void Swap(Complex& other);
     double Real() const;
     double Imag() const;
     double Abs() const;

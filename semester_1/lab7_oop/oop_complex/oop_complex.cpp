@@ -1,18 +1,19 @@
 #include "oop_complex.h"
+#include <iostream>
+#include <stdexcept>
+#include <utility>
+#include <cmath>
 
 Complex::Complex() = default;
 
-Complex::Complex(const double& re, const double& im) : re(re), im(im) {
+Complex::Complex(double re, double im) : re(re), im(im) {
 }
 
 Complex::Complex(const Complex& other) : re(other.re), im(other.im) {
 }
 
-Complex& Complex::operator=(const Complex& other) {
-    if (this != &other) {
-        re = other.re;
-        im = other.im;
-    }
+Complex& Complex::operator=(Complex other) & {
+    Swap(other);
     return *this;
 }
 
@@ -49,80 +50,81 @@ Complex Complex::operator/(const Complex& other) const {
     if (den == 0)
         throw std::domain_error("division by zero complex number");
 
-    return Complex((re * other.re + im * other.im) / (other.re * other.re + other.im * other.im),
-                   (other.re * im - re * other.im) / (other.re * other.re + other.im * other.im));
+    return Complex((re * other.re + im * other.im) / den, (other.re * im - re * other.im) / den);
 }
 
-Complex Complex::operator+(const double& scalar) const {
+Complex Complex::operator+(double scalar) const {
     return Complex(re + scalar, im);
 }
 
-Complex Complex::operator-(const double& scalar) const {
+Complex Complex::operator-(double scalar) const {
     return Complex(re - scalar, im);
 }
 
-Complex Complex::operator*(const double& scalar) const {
+Complex Complex::operator*(double scalar) const {
     return Complex(re * scalar, im * scalar);
 }
 
-Complex Complex::operator/(const double& scalar) const {
+Complex Complex::operator/(double scalar) const {
     if (scalar == 0)
         throw std::domain_error("division by zero complex number");
     return Complex(re / scalar, im / scalar);
 }
 
-Complex operator+(const double& scalar, const Complex& value) {
+Complex operator+(double scalar, const Complex& value) {
     return value + scalar;
 }
 
-Complex operator-(const double& scalar, const Complex& value) {
+Complex operator-(double scalar, const Complex& value) {
     return -value + scalar;
 }
 
-Complex operator*(const double& scalar, const Complex& value) {
+Complex operator*(double scalar, const Complex& value) {
     return value * scalar;
 }
 
-Complex operator/(const double& scalar, const Complex& value) {
+Complex operator/(double scalar, const Complex& value) {
     const double den = value.re * value.re + value.im * value.im;
     if (den == 0)
         throw std::domain_error("division by zero complex number");
     return Complex(scalar * value.re / den, -scalar * value.im / den);
 }
 
-Complex& Complex::operator+=(const Complex& other) {
-    *this = *this + other;
+Complex& Complex::operator+=(const Complex& other) & {
+    re += other.re;
+    im += other.im;
     return *this;
 }
 
-Complex& Complex::operator-=(const Complex& other) {
-    *this = *this - other;
+Complex& Complex::operator-=(const Complex& other) & {
+    re -= other.re;
+    im -= other.im;
     return *this;
 }
 
-Complex& Complex::operator*=(const Complex& other) {
+Complex& Complex::operator*=(const Complex& other) & {
     *this = *this * other;
     return *this;
 }
 
-Complex& Complex::operator/=(const Complex& other) {
+Complex& Complex::operator/=(const Complex& other) & {
     *this = *this / other;
     return *this;
 }
 
-Complex& Complex::operator+=(const double& scalar) {
-    *this = *this + scalar;
+Complex& Complex::operator+=(double scalar) & {
+    re += scalar;
     return *this;
 }
-Complex& Complex::operator-=(const double& scalar) {
-    *this = *this - scalar;
+Complex& Complex::operator-=(double scalar) & {
+    re -= scalar;
     return *this;
 }
-Complex& Complex::operator*=(const double& scalar) {
+Complex& Complex::operator*=(double scalar) & {
     *this = *this * scalar;
     return *this;
 }
-Complex& Complex::operator/=(const double& scalar) {
+Complex& Complex::operator/=(double scalar) & {
     *this = *this / scalar;
     return *this;
 }
@@ -137,6 +139,11 @@ std::ostream& operator<<(std::ostream& out, const Complex& value) {
     return out;
 }
 
+void Complex::Swap(Complex& other) {
+    std::swap(re, other.re);
+    std::swap(im, other.im);
+}
+
 double Complex::Real() const {
     return re;
 }
@@ -149,12 +156,12 @@ double Complex::Abs() const {
     return std::sqrt(re * re + im * im);
 }
 
-double Complex::Real(double re){  
+double Complex::Real(double re) {
     this->re = re;
     return this->re;
 }
 
-double Complex::Imag(double im){
+double Complex::Imag(double im) {
     this->im = im;
     return this->im;
 }

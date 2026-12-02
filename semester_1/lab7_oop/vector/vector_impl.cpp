@@ -1,12 +1,12 @@
 #include "vector_impl.h"
+#include <stdexcept>
+#include <utility>
+#include <iostream>
 
 Vector::Vector() = default;
 
-Vector::Vector(const size_t sz) : sz(sz), cap(sz){
-    arr = new int[sz];
-    for (size_t i = 0; i < sz; i++) {
-        arr[i] = 0;
-    }
+Vector::Vector(const size_t sz) : sz(sz), cap(sz) {
+    arr = new int[sz]{};
 }
 
 Vector::Vector(const std::initializer_list<int> list) : sz(list.size()), cap(list.size()) {
@@ -24,29 +24,16 @@ Vector::Vector(const Vector& other) : sz(other.sz), cap(other.cap) {
     }
 }
 
-Vector& Vector::operator=(const Vector& other) {
-    if (this == &other) return *this;
-    delete[] arr;
-    sz = other.sz;
-    cap = other.cap;
-    arr = new int[cap];
-    for (size_t i = 0; i < sz; i++) {
-        arr[i] = other.arr[i];
-    }
+Vector& Vector::operator=(Vector other) & {
+    Swap(other);
     return *this;
 }
 
 const int& Vector::operator[](const size_t idx) const {
-    if (idx >= sz) {
-        throw std::out_of_range("Index out of range");
-    }
     return arr[idx];
 }
 
 int& Vector::operator[](const size_t idx) {
-    if (idx >= sz) {
-        throw std::out_of_range("Index out of range");
-    }
     return arr[idx];
 }
 
@@ -94,11 +81,11 @@ void Vector::PopBack() {
 
 void Vector::Clear() {
     sz = 0;
-}   
-
+}
 
 void Vector::Reserve(size_t new_cap) {
-    if (new_cap <= cap) return;
+    if (new_cap <= cap)
+        return;
     int* new_arr = new int[new_cap];
     for (size_t i = 0; i < sz; i++) {
         new_arr[i] = arr[i];
@@ -121,7 +108,5 @@ std::ostream& operator<<(std::ostream& out, const Vector& v) {
 }
 
 Vector::~Vector() {
-    cap = 0;
-    sz = 0;
     delete[] arr;
 }

@@ -1,9 +1,6 @@
 #pragma once
 #include <initializer_list>
-#include <iostream>
 #include <iosfwd>
-#include <stdexcept>
-#include <utility>
 
 class Vector {
     size_t sz = 0;
@@ -16,7 +13,7 @@ public:
     Vector(const std::initializer_list<int> list);
     Vector(const Vector& other);
 
-    Vector& operator=(const Vector& other);
+    Vector& operator=(Vector other) &;
     const int& operator[](const size_t idx) const;
     int& operator[](const size_t idx);
 
