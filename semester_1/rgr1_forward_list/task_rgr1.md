@@ -23,7 +23,7 @@ make test_forward_list
 # Тестирование с санитайзерами
 # Из директории 'rgr1_forward_list/'
 mkdir adan_build
-cd asan_build
+cd adan_build
 cmake -DCMAKE_BUILD_TYPE=ASAN ..
 make test_forward_list
 ./test_forward_list
